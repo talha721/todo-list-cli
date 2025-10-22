@@ -26,17 +26,18 @@ Lightweight command-line to-do list app for adding, viewing, deleting, and marki
 By default the app saves tasks in a simple text file (tasks.txt). Each line contains one task and basic fields separated by a delimiter (pipe |) for readability. Example line:
 
 ```
-0|Buy groceries
-1|Walk the dog
-0|Write monthly report
+1|Buy groceries|0
+2|Walk the dog|1
+3|Write monthly report|0
 ```
 
-Format: <completed_flag>|<task_text>
+Format: `id|task_text|completed_flag`
 
-- completed_flag: 0 = incomplete, 1 = complete
-- task_text: the task description (no newlines)
+- `id`: unique task identifier (integer)
+- `task_text`: the task description (no newlines)
+- `completed_flag`: 0 = incomplete, 1 = complete
 
-You can also use CSV if you prefer; the app's loader accepts either format (simple, small projects).
+The app automatically creates the file if it doesn't exist and handles all read/write operations.
 
 ## Quick start
 
@@ -52,30 +53,50 @@ python main.py
 
 ## Typical interactive session
 
-The program runs in the terminal and presents a small menu. Example:
+The program runs in the terminal and presents a menu. Example:
 
 ```
-Welcome to To-Do List (CLI)
+========================================
+  Welcome to To-Do List CLI! ✨
+========================================
+Tasks loaded from: tasks.txt
 
-1) Add task
-2) List tasks
-3) Mark task complete
-4) Delete task
-5) Quit
+========================================
+           TO-DO LIST MENU
+========================================
+1. 📋 View All Tasks
+2. ➕ Add New Task
+3. ✓  Mark Task as Complete
+4. 🗑️  Delete Task
+5. 🚪 Exit
+========================================
 
-Choose an option: 1
+Select your choice (1-5): 2
+
 Enter task description: Buy groceries
-Task added.
+✓ Task added successfully with ID: 1
 
-Choose an option: 2
-1. [ ] Buy groceries
+Select your choice (1-5): 1
 
-Choose an option: 3
-Enter task number to mark complete: 1
-Task marked complete.
+============================================================
+📋 YOUR TO-DO LIST
+============================================================
+  1. [✗] Buy groceries                              [TODO]
+============================================================
+Total tasks: 1 | Completed: 0 | Pending: 1
+============================================================
 
-Choose an option: 5
-Goodbye!
+Select your choice (1-5): 3
+
+Enter task ID to mark complete: 1
+✓ Task 1 marked as complete!
+
+Select your choice (1-5): 5
+
+========================================
+  Thanks for using To-Do List CLI!
+  All tasks saved. Goodbye! 👋
+========================================
 ```
 
 ## Files
